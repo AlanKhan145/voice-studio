@@ -134,10 +134,13 @@ def voices_add(
     folder = voices.voices_dir() / voices.check_name(name)
     if (folder / "voice.toml").exists():
         raise StudioError(f"Đã có giọng {name!r}. Xoá thư mục {folder} trước nếu muốn làm lại")
+    if not source.is_file():
+        raise StudioError(f"Không tìm thấy file {source}")
     folder.mkdir(parents=True, exist_ok=True)
     sample = folder / "ref.wav"
     seconds = audio.make_reference(source, sample, start, end, denoise)
     if seconds < 3:
+        shutil.rmtree(folder)
         raise StudioError(f"Đoạn mẫu chỉ dài {seconds:.1f}s, cần ít nhất 3s (tốt nhất 6–20s)")
     if not 6 <= seconds <= 20:
         typer.secho(

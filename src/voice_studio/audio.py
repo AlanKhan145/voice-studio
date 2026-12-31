@@ -47,8 +47,6 @@ def make_reference(
     source: Path, target: Path, start: float, end: float | None, denoise: bool
 ) -> float:
     """Extract a voice sample from any audio or video file. Returns its length in seconds."""
-    if not source.is_file():
-        raise StudioError(f"Không tìm thấy file {source}")
     cut = ["-ss", str(start)] + (["-to", str(end)] if end is not None else [])
     # Keep the sample moderate: a loud, squashed sample makes the clone come out distorted.
     filters = "highpass=f=75" + (",afftdn=nr=6:nf=-45" if denoise else "")

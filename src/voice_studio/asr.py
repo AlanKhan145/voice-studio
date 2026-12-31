@@ -35,7 +35,7 @@ class Listener:
 
             self._whisper = WhisperModel(
                 str(self.model.require()),
-                device=os.environ.get("VOICE_STUDIO_ASR_DEVICE", "cpu"),
+                device=os.environ.get("VOICE_STUDIO_ASR_DEVICE") or "cpu",
                 compute_type="int8",
             )
         segments, info = self._whisper.transcribe(
