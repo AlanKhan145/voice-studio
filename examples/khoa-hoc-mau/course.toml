@@ -1,0 +1,9 @@
+title = "Đọc sách hiệu quả"
+author = "voice-studio"
+lang = "vi"
+voice = "co-giao"
+style = "natural"
+
+# Cách đọc tên riêng, từ viết tắt và từ nước ngoài.
+[pronunciation]
+"PDF" = "pê đê ép"

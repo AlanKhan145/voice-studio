@@ -1,0 +1,65 @@
+# Danh mục model. `revision` là mã commit đầy đủ trên Hugging Face, nhờ đó mọi máy
+# tải về đúng cùng một bản. Muốn nâng cấp model thì đổi revision ở đây rồi chạy lại
+# `voice-studio models download`.
+
+[chatterbox]
+repo = "ResembleAI/chatterbox"
+revision = "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18"
+files = ["ve.safetensors", "t3_cfg.safetensors", "s3gen.safetensors", "tokenizer.json", "conds.pt"]
+size_gb = 3.2
+memory_gb = 5
+license = "MIT"
+engine = "chatterbox"
+note = "Tiếng Anh, chạy được trên CPU"
+
+[voxcpm2-mlx-8bit]
+repo = "mlx-community/VoxCPM2-8bit"
+revision = "d52725898a0675703f7f9ddc5a4d1a3cdbb99032"
+files = ["*.json", "*.safetensors"]
+size_gb = 3.2
+memory_gb = 5
+license = "Apache-2.0"
+engine = "mlx"
+note = "30 ngôn ngữ, có tiếng Việt, cho Mac Apple Silicon"
+
+[voxcpm2-mlx-4bit]
+repo = "mlx-community/VoxCPM2-4bit"
+revision = "dc9e5c187858da5f4a13dc4c247e297339216381"
+files = ["*.json", "*.safetensors"]
+size_gb = 2.3
+memory_gb = 4
+license = "Apache-2.0"
+engine = "mlx"
+optional = true
+note = "Bản nhẹ hơn của voxcpm2-mlx-8bit"
+
+[voxcpm2]
+repo = "openbmb/VoxCPM2"
+revision = "7936080b41163874f38610f46f438e2c0757f9fd"
+files = ["*.json", "*.safetensors", "*.pth", "*.py"]
+size_gb = 5.0
+memory_gb = 8
+license = "Apache-2.0"
+engine = "voxcpm"
+note = "30 ngôn ngữ, có tiếng Việt, cho máy có GPU NVIDIA khoảng 8GB"
+
+[whisper-turbo]
+repo = "dropbox-dash/faster-whisper-large-v3-turbo"
+revision = "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf"
+files = ["*.json", "model.bin"]
+size_gb = 1.6
+memory_gb = 2.2
+license = "MIT"
+engine = "asr"
+note = "Nghe lại để kiểm tra lời đọc"
+
+[whisper-small]
+repo = "Systran/faster-whisper-small"
+revision = "536b0662742c02347bc0e980a01041f333bce120"
+files = ["*.json", "vocabulary.txt", "model.bin"]
+size_gb = 0.5
+memory_gb = 0.9
+license = "MIT"
+engine = "asr"
+optional = true
+note = "Bản nhẹ hơn của whisper-turbo, hay nghe nhầm tiếng Việt nên báo lỗi oan"
