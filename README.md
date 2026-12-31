@@ -14,7 +14,7 @@ Tạo giọng nói, clone giọng và đọc cả khoá học thành audio, ch�
 Cần [uv](https://docs.astral.sh/uv/getting-started/installation/) và [ffmpeg](https://ffmpeg.org/download.html). Script tự chọn engine hợp với máy, cài thư viện và tải model.
 
 ```bash
-git clone <địa chỉ repo này>
+git clone https://github.com/AlanKhan145/voice-studio.git
 cd voice-studio
 ./scripts/setup.sh              # Windows: .\scripts\setup.ps1
 source .venv/bin/activate       # Windows: .venv\Scripts\Activate.ps1
